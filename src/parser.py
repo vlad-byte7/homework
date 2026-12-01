@@ -41,7 +41,9 @@ class Dictionary:
 
 def read_name(source, position, tokens):
     """Сохранить имя и координаты его первого символа."""
-    return Name(tokens[0], pp.lineno(position, source), pp.col(position, source))
+    line = pp.lineno(position, source)
+    column = pp.col(position, source)
+    return Name(tokens[0], line, column)
 
 
 def read_integer(source, position, tokens):
